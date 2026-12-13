@@ -1,5 +1,42 @@
 USE blinkit_ops;
 
+-- A3
+SELECT COUNT(*) AS cluster_count FROM clusters;
+SELECT COUNT(*) AS store_count FROM dark_stores;
+SELECT COUNT(*) AS category_count FROM categories;
+SELECT COUNT(*) AS order_count FROM orders;
+SELECT SUM(delivery_minutes) AS sum_delivery_minutes,
+       SUM(order_value_inr) AS sum_order_value_inr
+FROM orders;
+
+-- A4a
+SELECT COUNT(*) AS orders_without_store
+FROM orders o
+LEFT JOIN dark_stores d ON o.store_id = d.store_id
+WHERE d.store_id IS NULL;
+
+-- A4b
+SELECT d.store_id, d.store_name, COUNT(o.order_id) AS order_count
+FROM dark_stores d
+LEFT JOIN orders o ON d.store_id = o.store_id
+GROUP BY d.store_id, d.store_name
+ORDER BY order_count ASC;
+
+-- A4c
+SELECT d.store_id, d.store_name, COUNT(*) AS row_count
+FROM dark_stores d
+LEFT JOIN orders o ON d.store_id = o.store_id
+GROUP BY d.store_id, d.store_name
+ORDER BY row_count ASC;
+
+-- A5
+START TRANSACTION;
+SELECT COUNT(*) AS store16_week8_orders FROM orders WHERE store_id = 16 AND order_week = 8;
+DELETE FROM orders WHERE store_id = 16 AND order_week = 8;
+SELECT COUNT(*) AS total_orders_after_delete FROM orders;
+ROLLBACK;
+SELECT COUNT(*) AS total_orders_after_rollback FROM orders;
+
 -- C1
 SELECT c.city,
        COUNT(*) AS orders,

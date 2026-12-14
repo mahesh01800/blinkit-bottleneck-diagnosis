@@ -5,7 +5,7 @@ Synthetic-data project (Industry Project 1). All figures below come from the cod
 ## Setup and reproduction
 
 - Python version: 3.12 (3.9 or newer is required)
-- MySQL version: MySQL Community Server 8.0 or later, with MySQL Workbench - MySQL version: MySQL Community Server 8.0, with MySQL Workbench 8.0 CE
+- MySQL version: MySQL Community Server 8.0, with MySQL Workbench 8.0 CE
 
 Order the files were run:
 

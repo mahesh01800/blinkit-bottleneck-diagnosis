@@ -513,7 +513,7 @@ Output of `D1-H2`:
 
 | category_group | orders | compliance_pct |
 |---|---|---|
-| All other categories | 3646 | 77.4 |
+| other categories | 3646 | 77.4 |
 | Fresh Produce | 1087 | 77.4 |
 
 
